@@ -231,7 +231,18 @@ public class MainFrame extends JFrame {
             }
         });
 
-        doDisplay();
+        dispTA.setText("Welcome to the Friefind Friendship System");
+    }
+
+    private void clearFields() {
+        idTF.setText("");
+        nameTF.setText("");
+        ageTF.setText("");
+        cityTF.setText("");
+        bioTF.setText("");
+        hobbiesTF.setText("");
+        packetCMB.setSelectedIndex(0);
+        incognitoCB.setSelected(false);
     }
 
     private void doAdd() {
@@ -264,10 +275,12 @@ public class MainFrame extends JFrame {
 
             boolean ok = FriefindSystem.addUser(u);
 
-            if (ok) dispTA.setText("User added.");
-            else dispTA.setText("User could not be added (ID already exists).");
-
-            doDisplay();
+            if (ok) {
+                dispTA.setText("User added: " + u.getName());
+                clearFields();
+            } else {
+                dispTA.setText("Error: User with ID " + id + " already exists.");
+            }
 
         } catch (NumberFormatException ex) {
             dispTA.setText("ID and Age must be numbers.");
@@ -281,9 +294,14 @@ public class MainFrame extends JFrame {
 
         try {
             int id = Integer.parseInt(idTF.getText().trim());
-            FriefindSystem.deleteUser(id);
-            dispTA.setText("Deleted user with id: " + id);
-            doDisplay();
+            boolean ok = FriefindSystem.deleteUser(id);
+
+            if (ok) {
+                dispTA.setText("User with ID " + id + " has been deleted.");
+                clearFields();
+            } else {
+                dispTA.setText("Deletion failed. ID " + id + " not found.");
+            }
 
         } catch (NumberFormatException ex) {
             dispTA.setText("ID must be a number.");
@@ -303,8 +321,12 @@ public class MainFrame extends JFrame {
 
         try {
             User u = FriefindSystem.searchUser(name);
-            if (u == null) dispTA.setText("User not found.");
-            else dispTA.setText(u.toString());
+            if (u == null) {
+                dispTA.setText("User " + name + " not found.");
+            } else {
+                dispTA.setText(u.toString());
+                clearFields();
+            }
 
         } catch (Exception ex) {
             dispTA.setText("Search error: " + ex.getMessage());

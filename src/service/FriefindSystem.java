@@ -61,12 +61,10 @@ public class FriefindSystem {
 
 	public static boolean addUser(User user) {
 		if (userIdSet.contains(user.getId())) {
-			System.out.println("Error: User with ID " + user.getId() + " already exists.");
 			return false;
 		}
 		userList.add(user);
 		userIdSet.add(user.getId());
-		System.out.println("User added: " + user.getName());
 		return true;
 	}
 
@@ -128,11 +126,9 @@ public class FriefindSystem {
 	public static User searchUser(String name) {
 		for (User u : userList) {
 			if (u.getName().equalsIgnoreCase(name)) {
-				System.out.println("User Found: " + u.getName());
 				return u;
 			}
 		}
-		System.out.println("User " + name + " not found.");
 		return null;
 	}
 
@@ -144,19 +140,18 @@ public class FriefindSystem {
 	}
 
 	
-	public static void deleteUser(int id) {
+	public static boolean deleteUser(int id) {
 		Iterator<User> iterator = userList.iterator();
 		while (iterator.hasNext()) {
 			User u = iterator.next();
 			if (u.getId() == id) {
 				iterator.remove();
 				userIdSet.remove(id);
-				System.out.println("User with ID " + id + " has been deleted.");
 				User.totalUsers--;
-				return;
+				return true;
 			}
 		}
-		System.out.println("Deletion failed. ID " + id + " not found.");
+		return false;
 	}
 
 	public static void calculateAverageAge() {
